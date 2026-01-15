@@ -3,16 +3,24 @@
     /* Core Colors */
     --bg-color: #f5f5f5;
     --bg-sidebar: #0080ff;
+    --bg-searchBar: #e4e4e4;
     --text-primary: #000;
     --text-secondary: #fff;
     --text-tertiary: #a0a0a0;
 
     /* Layout Variables */
     --sidebar-width: 280px;
-    --header-height: 140px;
+    --header-height: 150px;
+
+    /* Shadow Variable */
+    --header-bottom-shadow: 0 4px 2px -1px rgb(204, 204, 204);
+
+    /* URL Variables */
+    --user-avatar: url("https://github.com/AidanDjalins.png");
 }
 
 body {  
+    background-color: var(--bg-color);
     min-height: 100vh;
     width: 100vw;
     display: grid;
@@ -23,6 +31,8 @@ body {
     'sidebar main';
     gap: 0;
 } 
+
+/* SIDEBAR */
 
 .sidebar {
     grid-area: sidebar;
@@ -50,4 +60,113 @@ body {
 
 .barItem:nth-child(1), .barItem:nth-child(7) {
     margin-bottom: 1rem;
+}
+
+/* HEADER STYLES */
+
+
+.header {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    background-color: var(--text-secondary);
+    box-shadow: var(--header-bottom-shadow);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+/* AVATAR PICTURE */
+
+.user-avatar {
+    background: var(--user-avatar) center center / cover no-repeat;
+    border-radius: 50%;
+}
+
+.user-notif .user-avatar {
+    width: 50px;
+    height: 50px;
+}
+
+.user-greeting .user-avatar {
+    width: 60px;
+    height: 60px;
+}
+
+/* HEADER TOP */
+
+.header-top {
+    display: flex;
+    justify-content: space-around;
+}
+
+.search-bar {
+    display: flex;
+    gap: 1rem;
+    flex: 2;
+}
+
+.search-bar input {
+    background-color: var(--bg-searchBar);
+    border-radius: 15px;
+    width: 100%;
+    border: none;
+}
+
+.search-bar img {
+    width: 3%;
+    height: auto;
+}
+
+.user-notif {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+}
+
+.user-notif img {
+    width: 5%;
+    height: auto;
+}
+
+/* HEADER BOTTOM */
+
+.header-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-bar ul {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-bar li {
+    background-color: var(--bg-sidebar);
+    color: var(--text-secondary);
+    padding: 0.75rem 2rem;
+    border-radius: 25px;
+    font-size: 1ren;
+}
+
+.user-greeting {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.user-greeting span {
+    font-size: 1.5rem;
+}
+
+.user-greeting .greeting {
+    display: flex;
+    padding-left: 1rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    justify-content: center;
 }
