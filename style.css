@@ -26,6 +26,8 @@
 body {  
     background-color: var(--bg-color);
     min-height: 100vh;
+    max-height: 100vh;
+    overflow: hidden; 
     width: 100vw;
     display: grid;
     grid-template-columns: var(--sidebar-width) 1fr;
@@ -209,9 +211,8 @@ body {
 
 .projects .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  grid-auto-rows: 24
-  0px;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  grid-auto-rows: 200px;
   gap: 2rem;
   padding-bottom: 2rem;
 }
@@ -259,8 +260,90 @@ body {
     grid-area: announcements;
 }
 
+.announcement {
+  width: 25ch;
+  padding: 1rem 0;
+}
+
+.announcement:first-child {
+  padding-top: 0;
+}
+
+.announcement:last-child {
+  padding-bottom: 0;
+}
+
+.announcement h5 {
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+.announcement p {
+  font-size: 0.8rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.announcement + .announcement {
+  border-top: rgb(115, 115, 115) 1px solid;
+}
+
 /* TRENDING */
 
 .trending {
     grid-area: trending;
+}
+
+.trending .card {
+  padding: 1.5rem;
+}
+
+.trend {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+}
+
+.trend + .trend {
+  margin-top: 1.5rem;
+}
+
+.trend .account {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 0.9rem;
+}
+
+.trend .username {
+  font-weight: 500;
+  margin-bottom: 0.15rem;
+}
+
+.trend .user-avatar {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  background-size: cover;
+  background-position: center;
+}
+
+.trend-1 .user-avatar-1 {
+  background: var(--user-avatar) center center / cover no-repeat;
+}
+
+.trend-2 .user-avatar-2 {
+  background: var(--user-avatar) center center / cover no-repeat;
+}
+
+.trend-3 .user-avatar-3 {
+  background: var(--user-avatar) center center / cover no-repeat;
+}
+
+.trend-4 .user-avatar-4 {
+  background: var(--user-avatar) center center / cover no-repeat;
 }
